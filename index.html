@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>TRUSS LAB — Truss Analysis Simulator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="css/shared/tokens.css">
+<link rel="stylesheet" href="css/shared/fonts.css">
+<link rel="stylesheet" href="css/shared/base.css">
+<link rel="stylesheet" href="css/shared/components.css">
+<link rel="stylesheet" href="css/simulators/truss-lab.css">
+<!-- One shared import map with pinned versions (no build step) -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+ <div class="eye lab">MECHANICS LAB<span class="lab-b"> // TRUSS ANALYSIS</span></div>
+ <div class="row" style="flex-wrap:nowrap;gap:var(--space-2);align-items:center">
+  <nav class="nav" aria-label="Views"><button data-v="home">Home</button><button data-v="sim">Sim<span class="nav-x">ulation</span></button><button data-v="calc">Calc<span class="nav-x">ulations</span></button><button data-v="qa">Solver</button></nav>
+  <label class="ui-theme" aria-label="Switch between dark and light mode"><input type="checkbox" id="ui-theme-input"><span class="ui-theme-track"></span></label>
+ </div>
+</header>
+<main>
+<section class="view" id="v-home"><div class="wrap stack">
+ <div class="card hero"><div class="eye">MECH-ST // Structural Mechanics</div>
+  <h1>Truss Analysis Simulator</h1>
+  <p class="sub">Draw any pin-jointed truss, hang loads on it, and watch every member turn into tension or compression as a stiffness-matrix solver updates live in 2D and 3D.</p>
+  <div class="row"><button class="ui-btn is-primary" data-go="sim">Start Simulation →</button><button class="ui-btn" data-scroll="#theory">Read Theory ↓</button></div></div>
+ <div class="bento">
+  <div class="card"><div class="num">01 — OBJECTIVE</div><h2>Aim</h2><p style="color:var(--mu);margin-top:var(--s2)">Find the support reactions and the axial force in every member of a plane truss, classify each member as tension, compression or zero-force, and see how geometry and load change them.</p></div>
+  <div class="card"><div class="num">02 — PROCEDURE</div><h2>How to use the simulation</h2>
+   <ol class="steps"><li>Pick a Warren, Pratt or Howe template, or clear the board and draw your own.</li><li>Use the Build tools to add members, pins, rollers and loads. Drag joints with Select.</li><li>Adjust span, height, panels, load and section area and read the live results.</li><li>Press Play to ramp the load up, switch 2D / 3D, then export CSV or open Calculations.</li></ol></div>
+ </div>
+ <div class="card" id="theory"><div class="num">03 — BACKGROUND</div><h2>Theory</h2>
+  <div class="acc open"><button aria-expanded="true">Governing principle <span>+</span></button><div><p>Members are two-force bars joined by frictionless pins, so each carries only axial force. At every joint the forces balance, which gives two equations per joint:</p><div class="eq">ΣFx = 0 &nbsp; ΣFy = 0</div><p>Positive force is tension (member is pulled), negative is compression (member is pushed).</p></div></div>
+  <div class="acc"><button aria-expanded="false">Stiffness solver <span>+</span></button><div><p>Each member adds a 4×4 matrix k = (EA/L)·[c s]ᵀ[c s] to the global matrix. Support rows are removed and K·u = F is solved for joint displacements. Member force follows from its stretch:</p><div class="eq">N = (EA / L) · Δ</div><p>Because it solves K·u = F, the same code handles determinate and indeterminate trusses. A singular matrix means a mechanism.</p></div></div>
+  <div class="acc"><button aria-expanded="false">Determinacy and zero-force members <span>+</span></button><div><p>With m members, r reactions and j joints, m + r = 2j is the determinate count, and m + r &gt; 2j is indeterminate. A joint with two non-collinear members and no load makes both zero-force.</p><div class="eq">m + r − 2j</div></div></div>
+  <div class="acc"><button aria-expanded="false">Assumptions <span>+</span></button><div><p>Linear elastic steel (E = 200 GPa), loads and supports only at joints, small deflections, one uniform section area for all members, and no buckling check. The deflected shape is magnified for visibility.</p></div></div></div>
+ <div class="card"><div class="num">04 — CREDITS</div><h2>Contributors</h2><div class="grid" style="margin-top:var(--s3)"><div class="who">Team Member 01<small>Solver &amp; logic</small></div><div class="who">Team Member 02<small>3D scene</small></div><div class="who">Team Member 03<small>UI &amp; theory</small></div></div></div>
+</div></section>
+
+<section class="view" id="v-sim">
+ <div class="truss-main">
+  <div class="truss-vp" role="img" aria-label="Interactive truss viewport showing member forces">
+   <canvas id="truss-c2"></canvas><canvas id="truss-c3" style="display:none"></canvas>
+   <div class="truss-hud"><div class="truss-badge" id="truss-badge">PAUSED • t = 0.00 s</div><div class="row" style="gap:var(--space-2);flex-wrap:nowrap"><button class="ui-btn" id="truss-m2" aria-pressed="true">2D</button><button class="ui-btn" id="truss-m3" aria-pressed="false">3D</button><button class="ui-btn" id="truss-rv">Reset View</button></div></div>
+   <div class="truss-legend" aria-hidden="true"><span><i class="t"></i>Tension</span><span><i class="c"></i>Compression</span><span><i class="z"></i>Zero force</span></div>
+   <div class="truss-hint" id="truss-hint"></div>
+  </div>
+  <div class="truss-panel">
+   <div class="truss-grid3"><button class="ui-btn is-primary" id="truss-play">Play</button><button class="ui-btn" id="truss-pause">Pause</button><button class="ui-btn" id="truss-reset">Reset</button></div>
+   <button class="ui-btn" id="truss-gq">Generate practice question →</button>
+   <div><div class="eye truss-gap">Build tools</div>
+    <div class="row" style="gap:var(--space-2)" id="truss-tools"><button class="ui-btn" data-t="sel">Select</button><button class="ui-btn" data-t="mem">Member</button><button class="ui-btn" data-t="sup">Support</button><button class="ui-btn" data-t="load">Load</button><button class="ui-btn" data-t="del">Erase</button></div>
+    <div class="row" style="gap:var(--space-2);margin-top:var(--space-2)"><button class="ui-btn" id="truss-undo">Undo</button><button class="ui-btn" id="truss-clear">Clear</button><span style="flex:1"></span><button class="ui-btn" data-tp="warren">Warren</button><button class="ui-btn" data-tp="pratt">Pratt</button><button class="ui-btn" data-tp="howe">Howe</button></div></div>
+   <div class="truss-grid2" id="truss-ro"></div>
+   <div><div class="eye truss-gap">Parameters</div><div id="truss-pars" class="truss-stack"></div></div>
+   <div><div class="eye truss-gap">Display &amp; options</div><div class="truss-toggles" id="truss-toggles"></div></div>
+   <div><div class="eye truss-gap">Results</div><div class="truss-tile" id="truss-msg" style="margin-bottom:var(--space-2)"></div>
+    <table><thead><tr><th>Member</th><th>Force kN</th><th>State</th></tr></thead><tbody id="truss-tb"></tbody></table>
+    <table style="margin-top:var(--space-3)"><thead><tr><th>Support</th><th>Rx kN</th><th>Ry kN</th></tr></thead><tbody id="truss-rb"></tbody></table></div>
+  </div>
+ </div>
+ <div class="truss-foot"><span id="truss-cnt">Recorded samples: 0</span><div class="row"><button class="ui-btn" id="truss-csv">Download CSV</button><button class="ui-btn is-primary" data-go="calc">Calculations →</button></div></div>
+</section>
+<section class="view" id="v-calc"><div class="wrap stack calc">
+ <div><div class="eye">Analytical Verification</div><h1>Calculations</h1><p style="color:var(--mu);margin-top:var(--s2)">Every formula below is evaluated with the current truss geometry, loads and section area.</p></div>
+ <div id="truss-calc-list" class="stack"></div>
+ <div class="row" style="justify-content:space-between"><button class="ui-btn" data-go="sim">← Back to Simulation</button><button class="ui-btn" data-go="home">Back to Home</button></div>
+</div></section>
+
+<section class="view" id="v-qa"><div class="wrap stack">
+ <div><div class="eye">Practice // Question generator</div><h1>Truss Solver</h1></div>
+ <div class="card truss-q" id="truss-qq"></div><div class="card" id="truss-qs"></div>
+</div></section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

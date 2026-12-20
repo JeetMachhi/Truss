@@ -1,0 +1,30 @@
+/* truss-lab.css: Truss Lab only. Every class is prefixed truss- (guide section 6.2). */
+.truss-main{display:grid;grid-template-columns:minmax(0,1fr);min-height:calc(100vh - var(--topbar) - 64px)}
+.truss-vp{position:relative;height:46vh;min-height:260px;max-height:460px;background:var(--bg);border-bottom:1px solid var(--bd);touch-action:none}
+.truss-vp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.truss-hud{position:absolute;top:var(--space-2);left:var(--space-2);right:var(--space-2);display:flex;justify-content:space-between;gap:var(--space-2);pointer-events:none}
+.truss-hud>*{pointer-events:auto}
+.truss-badge{align-self:flex-start;padding:4px 10px;border:1px solid var(--bd2);border-radius:var(--radius-sm);background:var(--sf);font-size:.72rem;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.truss-hint{position:absolute;left:var(--space-2);bottom:var(--space-2);font-size:.72rem;color:var(--mu);background:var(--sf);border:1px solid var(--bd);border-radius:var(--radius-sm);padding:2px 8px;max-width:calc(100% - 16px)}
+.truss-legend{position:absolute;top:52px;left:var(--space-2);display:flex;gap:var(--space-3);flex-wrap:wrap;font-size:.72rem;color:var(--mu);background:var(--sf);border:1px solid var(--bd);border-radius:var(--radius-sm);padding:2px 8px;pointer-events:none}
+.truss-legend i{display:inline-block;width:20px;height:0;margin-right:6px;vertical-align:middle;border-top:3px solid var(--tx)}
+.truss-legend i.c{border-top-style:dashed}.truss-legend i.z{border-top:2px dotted var(--fa)}
+.truss-panel{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.truss-gap{margin-bottom:var(--space-2)}.truss-stack{display:flex;flex-direction:column;gap:var(--space-2)}
+.truss-toggles{display:flex;flex-wrap:wrap;gap:0 var(--space-2)}
+.truss-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)}
+.truss-grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-2)}
+.truss-tile{border:1px solid var(--bd);border-radius:var(--radius-sm);background:var(--sub);padding:var(--space-2) var(--space-3)}
+.truss-tile b{display:block;font:700 1.1rem/1.2 'Goride-sans',sans-serif;font-variant-numeric:tabular-nums}.truss-tile small{color:var(--mu);font-size:.72rem}
+.truss-mb{display:inline-block;min-width:24px;text-align:center;padding:0 7px;border-radius:var(--radius-pill);background:var(--tx);color:var(--on);font-weight:700;font-size:.78rem}
+.truss-foot{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:var(--space-3) max(var(--space-4),env(safe-area-inset-right,0px)) calc(var(--space-3) + env(safe-area-inset-bottom,0px)) max(var(--space-4),env(safe-area-inset-left,0px));background:var(--bg);border-top:1px solid var(--bd);font-variant-numeric:tabular-nums}
+.truss-foot .row{flex:1;justify-content:flex-end}
+@media(max-width:959px){.truss-foot{flex-wrap:wrap}.truss-foot .row{flex:1 1 100%}.truss-foot .ui-btn{flex:1}}
+@media(min-width:960px){.truss-main{grid-template-columns:minmax(0,1.45fr) minmax(360px,430px);height:calc(100vh - var(--topbar) - 64px)}.truss-vp{height:100%;max-height:none;border-bottom:0;border-right:1px solid var(--bd)}.truss-panel{overflow-y:auto}}
+/* Solver tab */
+.truss-q p{margin-top:var(--space-2)}
+.truss-input{min-height:44px;width:min(260px,100%);border:1px solid var(--bd2);border-radius:var(--radius-md);background:var(--sub);color:var(--tx);padding:0 var(--space-3);font:inherit}
+.truss-scroll{overflow-x:auto}.truss-note{color:var(--mu)}
+#truss-qs:empty{display:none}
+.truss-badge,.truss-hud .ui-btn{white-space:nowrap}
+@media(max-width:420px){.truss-badge{font-size:.66rem;letter-spacing:.04em;padding:4px 8px}.truss-hud .ui-btn{padding:0 var(--space-3)}}

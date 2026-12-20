@@ -1,0 +1,3 @@
+/* Fonts come from ASSETS/fonts. Goride-sans = headings only, Google Sans = everything else. */
+@font-face{font-family:'Goride-sans';src:url('../../ASSETS/fonts/Goride%20Sans.otf') format('opentype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Google Sans';src:url('../../ASSETS/fonts/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf') format('truetype');font-weight:100 1000;font-display:swap}

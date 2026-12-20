@@ -1,0 +1,4 @@
+/* tokens.css: the ONLY place hex colours live (design guide sections 1 and 10). Strictly monochrome. */
+:root[data-theme=dark]{--bg:#090909;--sf:#141414;--sub:#1C1C1C;--bd:#262626;--bd2:#383838;--tx:#F5F5F5;--mu:#8F8F8F;--fa:#666666;--on:#090909}
+:root[data-theme=light]{--bg:#F7F6F2;--sf:#FFFFFF;--sub:#EFEDE6;--bd:#E3E1DA;--bd2:#CCC9BE;--tx:#141413;--mu:#63625C;--fa:#8C8A82;--on:#FFFFFF}
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--radius-sm:8px;--radius-md:12px;--radius-lg:18px;--radius-pill:999px;--topbar:56px;--ease:cubic-bezier(.22,1,.36,1)}
